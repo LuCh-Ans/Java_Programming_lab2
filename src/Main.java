@@ -51,7 +51,7 @@ public class Main {
                 }
                 System.out.println("Массив из файла: " + java.util.Arrays.toString(arr));
             } catch (FileNotFoundException e) {
-                System.err.println("Файл input.txt не найден!");
+                System.err.println("Файл input.txt не найден");
                 return;
             } catch (Exception e) {
                 System.err.println("Ошибка формата файла: " + e.getMessage());
@@ -134,7 +134,7 @@ public class Main {
         }
     }
 
-    // Визуализация дерева в 1-индексации
+    // Визуализация дерева
     public static void visualizeAsTree(FenwickTree ft) {
         int n = ft.getN();
         if (n == 0) {
@@ -142,7 +142,7 @@ public class Main {
             return;
         }
 
-        // Найдём родителя для каждого узла
+        // Находим родителя для каждого узла
         int[] parent = new int[n + 1]; // parent[i] = родитель узла i
         for (int i = 1; i <= n; i++) {
             int next = i + (i & -i);
@@ -157,7 +157,7 @@ public class Main {
             }
         }
 
-        // Строим детей для каждого узла
+        // Строим детей у каждого узла
         int[] childCount = new int[n + 1];
         for (int i = 1; i <= n; i++) {
             if (parent[i] != -1) {
@@ -170,7 +170,7 @@ public class Main {
         for (int i = 1; i <= n; i++) {
             children[i] = new int[childCount[i]];
         }
-        int[] ptr = new int[n + 1]; // указатели для заполнения
+        int[] ptr = new int[n + 1];
         for (int i = 1; i <= n; i++) {
             if (parent[i] != -1) {
                 int p = parent[i];
@@ -178,7 +178,7 @@ public class Main {
             }
         }
 
-        // Сортируем детей по возрастанию (для порядка)
+        // Сортируем детей для порядка
         for (int i = 1; i <= n; i++) {
             java.util.Arrays.sort(children[i]);
         }
@@ -191,9 +191,9 @@ public class Main {
         System.out.println();
     }
 
-    // Рекурсивная печать дерева
+    // Рекурсивно рисуем дерево
     private static void printTree(int node, int[][] children, String prefix, boolean isLast, FenwickTree ft) {
-        System.out.println(prefix + (isLast ? "└ " : "├-") + "t[" + node + "] = " + ft.getInternalValue(node));
+        System.out.println(prefix + (isLast ? "└ " : "├-") + "t[" + (node-1) + "] = " + ft.getInternalValue(node));
 
         int[] ch = children[node];
         for (int i = 0; i < ch.length; i++) {
